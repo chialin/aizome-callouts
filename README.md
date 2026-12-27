@@ -50,6 +50,12 @@ npm run build
 
 把 `manifest.json` 和 `main.js` 複製到 vault 的 `.obsidian/plugins/aizome-callouts/`，到「設定 › 第三方外掛」開啟 Aizome Callouts。
 
+## 發佈新版本
+
+1. 改 `manifest.json`、`package.json` 的 `version`，並在 `versions.json` 加一行。
+2. 到 GitHub 的 **Actions › Release › Run workflow** 按一下（或推一個同版本號的 tag）。
+3. 流程會測試、build，建好附 `main.js` 和 `manifest.json` 的發佈版本。
+
 ## 開發
 
 ```bash

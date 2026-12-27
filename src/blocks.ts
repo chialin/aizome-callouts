@@ -45,7 +45,7 @@ export const SNIPPETS: SnippetDef[] = [
   {
     id: "bujo",
     name: "bujo 子彈筆記",
-    lines: ["## 快速記錄", "- [ ] "],
+    lines: ["## Quick Log", "- [ ] "],
   },
   {
     id: "morning",

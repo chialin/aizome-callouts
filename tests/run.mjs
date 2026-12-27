@@ -35,8 +35,8 @@ m.toggleInline(e, { open: "**", close: "**" });
 assert.equal(e.getValue(), "hello");
 // 6 morning 片段
 e = new MockEditor("", { line: 0, ch: 0 });
-m.insertLines(e, ["## 快速記錄", "- [ ] "]);
-assert.equal(e.getValue(), "## 快速記錄\n- [ ] "); assert.deepEqual(e.cursor, { line: 1, ch: 6 });
+m.insertLines(e, ["## Quick Log", "- [ ] "]);
+assert.equal(e.getValue(), "## Quick Log\n- [ ] "); assert.deepEqual(e.cursor, { line: 1, ch: 6 });
 // 指令 id 不重複
 const ids = [...CALLOUTS, ...INLINES, ...SNIPPETS].map(d => d.id);
 assert.equal(new Set(ids).size, ids.length);

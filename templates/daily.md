@@ -1,12 +1,12 @@
 ---
 type: daily
 date: {{date:YYYY-MM-DD}}
-tags: [日記]
+tags: [daily]
 ---
-## 快速記錄
+## Quick Log
 - [ ] 
 
-## 6分鐘日記
+## Six-Minute Journal
 > [!morning] Morning
 > - **I am grateful for...**
 >	1. 
@@ -23,5 +23,5 @@ tags: [日記]
 >	2. 
 >	3. 
 
-## 今天的筆記
+## Notes
 

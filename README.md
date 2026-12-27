@@ -19,8 +19,8 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 | 指令 | 插入 |
 | --- | --- |
 | `/bujo` | `## 快速記錄` 加一行待辦 |
-| `/morning` | 6分鐘日記早上（感恩、讓今天很棒的方法、肯定句） |
-| `/evening` | 6分鐘日記晚上（為別人做的好事、今天可以更好的地方、美好的事） |
+| `/morning` | 6分鐘日記早上（I am grateful for、What would make today great、Daily affirmation） |
+| `/evening` | 6分鐘日記晚上（Making someone's day better、How could I have made today better、Wonderful things I experienced today） |
 
 ### 文字樣式
 

@@ -8,17 +8,17 @@ tags: [日記]
 
 ## 6分鐘日記
 > [!morning] Morning
-> - **感恩：**
+> - **I am grateful for...**
 >	1. 
 >	2. 
 >	3. 
-> - **讓今天很棒的方法：**
-> - **肯定句：**
+> - **What would make today great?**
+> - **Daily affirmation. I am...**
 
 > [!evening] Evening
-> - **為別人做的好事：**
-> - **今天可以更好的地方：**
-> - **美好的事：**
+> - **Making someone's day better**
+> - **How could I have made today better?**
+> - **Wonderful things I experienced today**
 >	1. 
 >	2. 
 >	3. 

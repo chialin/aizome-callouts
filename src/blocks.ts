@@ -52,12 +52,12 @@ export const SNIPPETS: SnippetDef[] = [
     name: "morning 6分鐘日記（早上）",
     lines: [
       "> [!morning] Morning",
-      "> - **感恩：**",
+      "> - **I am grateful for...**",
       ">\t1. ",
       ">\t2. ",
       ">\t3. ",
-      "> - **讓今天很棒的方法：**",
-      "> - **肯定句：**",
+      "> - **What would make today great?**",
+      "> - **Daily affirmation. I am...**",
     ],
   },
   {
@@ -65,9 +65,9 @@ export const SNIPPETS: SnippetDef[] = [
     name: "evening 6分鐘日記（晚上）",
     lines: [
       "> [!evening] Evening",
-      "> - **為別人做的好事：**",
-      "> - **今天可以更好的地方：**",
-      "> - **美好的事：**",
+      "> - **Making someone's day better**",
+      "> - **How could I have made today better?**",
+      "> - **Wonderful things I experienced today**",
       ">\t1. ",
       ">\t2. ",
       ">\t3. ",

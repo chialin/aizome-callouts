@@ -1,9 +1,9 @@
 {
   "id": "aizome-callouts",
   "name": "Aizome Callouts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.5.0",
-  "description": "Insert callouts, bullet journal logs, three-minute journal blocks and text styles with slash commands.",
+  "description": "Insert callouts, bullet journal logs, six-minute journal blocks and text styles with slash commands.",
   "author": "chialin",
   "isDesktopOnly": false
 }

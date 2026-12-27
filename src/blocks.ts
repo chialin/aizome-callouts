@@ -49,7 +49,7 @@ export const SNIPPETS: SnippetDef[] = [
   },
   {
     id: "morning",
-    name: "morning 三分鐘日記（早上）",
+    name: "morning 6分鐘日記（早上）",
     lines: [
       "> [!morning] Morning",
       "> - **感恩：**",
@@ -62,7 +62,7 @@ export const SNIPPETS: SnippetDef[] = [
   },
   {
     id: "evening",
-    name: "evening 三分鐘日記（晚上）",
+    name: "evening 6分鐘日記（晚上）",
     lines: [
       "> [!evening] Evening",
       "> - **為別人做的好事：**",

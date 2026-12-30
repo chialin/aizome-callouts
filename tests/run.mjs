@@ -58,11 +58,18 @@ assert.equal(run([type(6, 11, "x")]), null); // 打別的字
 assert.equal(run([slash, { changes: { from: 6, to: 7 }, userEvent: "delete.backward" }]), null); // 自己刪掉
 assert.equal(run([slash, { selection: { anchor: 0 } }]), null); // 游標離開
 assert.equal(run([slash, type(7, 7, "\n")]), null); // 換行
-// 9 bujo：帶出常用狀態，游標停在第一行待辦
+// 9 bujo：帶出常用狀態和名稱，選好第一行的名稱，直接打字就會取代
 const bujo = SNIPPETS.find(d => d.id === "bujo");
+const states = (v) => v.map(l => l.slice(0, 6));
+assert.deepEqual(states(bujo.linesZh), states(bujo.lines)); // 中英文的符號和順序一樣
+for (const [language, lines] of [["en", bujo.lines], ["ja", bujo.lines], ["zh", bujo.linesZh], ["zh-TW", bujo.linesZh]]) {
+  globalThis.testLanguage = language;
+  assert.equal(m.linesFor(bujo), lines);
+}
 e = new MockEditor("今天", { line: 0, ch: 2 });
-m.insertLines(e, bujo.lines, bujo.cursorLine);
-assert.equal(e.getValue(), "今天\n## Quick Log\n- [ ] \n- [!] \n- [/] \n- [>] \n- [o] \n- [i] "); assert.deepEqual(e.cursor, { line: 2, ch: 6 });
+m.insertLines(e, bujo.linesZh, bujo.select);
+assert.equal(e.getValue(), "今天\n## Quick Log\n- [ ] 任務\n- [!] 重要\n- [/] 進行中\n- [>] 移到明天\n- [o] 事件\n- [i] 資訊");
+assert.equal(e.getSelection(), "任務"); assert.deepEqual(e.selFrom, { line: 2, ch: 6 });
 // 指令 id 不重複
 const ids = [...CALLOUTS, ...INLINES, ...SNIPPETS].map(d => d.id);
 assert.equal(new Set(ids).size, ids.length);

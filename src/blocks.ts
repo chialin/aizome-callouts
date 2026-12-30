@@ -39,17 +39,35 @@ export interface SnippetDef {
   id: string;
   name: string;
   lines: string[];
-  /** 插入後游標停在第幾行的結尾（從 0 算），沒寫就是最後一行。 */
-  cursorLine?: number;
+  /** Obsidian 是中文時改用這份內容。 */
+  linesZh?: string[];
+  /** 插入後從這個位置選到行尾，直接打字就會取代；沒寫就把游標停在最後一行的結尾。 */
+  select?: { line: number; ch: number };
 }
 
 export const SNIPPETS: SnippetDef[] = [
   {
     id: "bujo",
     name: "bujo 子彈筆記",
-    // 任務、重要、進行中、移到明天、事件、資訊
-    lines: ["## Quick Log", "- [ ] ", "- [!] ", "- [/] ", "- [>] ", "- [o] ", "- [i] "],
-    cursorLine: 1,
+    lines: [
+      "## Quick Log",
+      "- [ ] Task",
+      "- [!] Important",
+      "- [/] In progress",
+      "- [>] Moved to tomorrow",
+      "- [o] Event",
+      "- [i] Info",
+    ],
+    linesZh: [
+      "## Quick Log",
+      "- [ ] 任務",
+      "- [!] 重要",
+      "- [/] 進行中",
+      "- [>] 移到明天",
+      "- [o] 事件",
+      "- [i] 資訊",
+    ],
+    select: { line: 1, ch: 6 },
   },
   {
     id: "morning",

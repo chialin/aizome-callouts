@@ -10,6 +10,7 @@ export class MockEditor {
   getLine(n) { return this.lines[n]; }
   getCursor(which) { return (which === "from" && this.selFrom) || (which === "to" && this.selTo) || this.cursor; }
   setCursor(p) { this.cursor = p; }
+  setSelection(from, to) { this.selFrom = from; this.selTo = to; this.cursor = to; }
   somethingSelected() { return !!this.selFrom; }
   getSelection() { const v = this.getValue(); return v.slice(this.idx(this.selFrom), this.idx(this.selTo)); }
   replaceRange(text, from, to = from) { const v = this.getValue(); const a = this.idx(from), b = this.idx(to); this.lines = (v.slice(0, a) + text + v.slice(b)).split("\n"); this.cursor = this.pos(a + text.length); }

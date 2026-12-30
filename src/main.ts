@@ -1,5 +1,5 @@
 import { EditorView } from "@codemirror/view";
-import { Editor, Plugin } from "obsidian";
+import { Editor, Plugin, getLanguage, moment } from "obsidian";
 import { CALLOUTS, INLINES, SNIPPETS, CalloutDef, InlineDef, SnippetDef } from "./blocks";
 import { ReplacedSelection, trackReplacedSelection } from "./slash-selection";
 
@@ -51,7 +51,7 @@ export default class AizomeCalloutsPlugin extends Plugin {
         name: def.name,
         editorCallback: (editor) => {
           this.restoreReplaced(editor);
-          insertLines(editor, def.lines, def.cursorLine);
+          insertLines(editor, linesFor(def), def.select);
         },
       });
     }
@@ -89,8 +89,8 @@ export function insertCallout(editor: Editor, def: CalloutDef) {
   insertLines(editor, [header, "> "]);
 }
 
-/** 在游標處插入幾行；游標所在行有字時先換行。游標停在 cursorLine 那一行的結尾。 */
-export function insertLines(editor: Editor, lines: string[], cursorLine = lines.length - 1) {
+/** 在游標處插入幾行；游標所在行有字時先換行。游標停在最後一行的結尾，有 select 就改成選取那一段。 */
+export function insertLines(editor: Editor, lines: string[], select?: SnippetDef["select"]) {
   const cursor = editor.getCursor();
   const current = editor.getLine(cursor.line);
   const needsBreak = current.trim().length > 0;
@@ -98,8 +98,17 @@ export function insertLines(editor: Editor, lines: string[], cursorLine = lines.
   const from = needsBreak ? { line: cursor.line, ch: current.length } : { line: cursor.line, ch: 0 };
   const to = needsBreak ? from : { line: cursor.line, ch: current.length };
   editor.replaceRange(text, from, to);
-  const line = from.line + (needsBreak ? 1 : 0) + cursorLine;
-  editor.setCursor({ line, ch: lines[cursorLine].length });
+  const firstLine = from.line + (needsBreak ? 1 : 0);
+  const last = select ? select.line : lines.length - 1;
+  const end = { line: firstLine + last, ch: lines[last].length };
+  if (select) editor.setSelection({ line: end.line, ch: select.ch }, end);
+  else editor.setCursor(end);
+}
+
+/** 中文介面用中文內容，其他語言用英文。getLanguage() 要 Obsidian 1.8.7，舊版從 moment 讀。 */
+export function linesFor(def: SnippetDef): string[] {
+  const language = typeof getLanguage === "function" ? getLanguage() : moment.locale();
+  return def.linesZh && language.toLowerCase().startsWith("zh") ? def.linesZh : def.lines;
 }
 
 /** 文字樣式：選字就包起來或拿掉；沒選字就插入一對符號，游標停在中間。 */

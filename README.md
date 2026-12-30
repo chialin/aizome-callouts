@@ -59,7 +59,7 @@ The colors come from your theme. This is how they look in Aizome:
 
 | Command | Inserts |
 | --- | --- |
-| `/bujo` | A `## Quick Log` heading and one to-do line |
+| `/bujo` | A `## Quick Log` heading and one line for each common state, with its name: task, important, in progress, moved to tomorrow, event and info. The first name is selected, so you can type over it. Names are in Chinese when Obsidian is, and in English otherwise. Delete the lines you don't need. The symbols need a theme that supports them, such as Aizome |
 | `/morning` | Six-minute journal, morning (I am grateful for, What would make today great, Daily affirmation) |
 | `/evening` | Six-minute journal, evening (Making someone's day better, How could I have made today better, Wonderful things I experienced today) |
 
@@ -173,7 +173,7 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 
 | 指令 | 插入 |
 | --- | --- |
-| `/bujo` | `## Quick Log` 加一行待辦 |
+| `/bujo` | `## Quick Log` 加上常用狀態各一行，附上名稱：任務、重要、進行中、移到明天、事件、資訊。第一行的名稱會先選好，直接打字就會取代。Obsidian 是中文介面時用中文名稱，其他語言用英文。用不到的行刪掉就好。符號要有支援的 theme 才會顯示，例如 Aizome |
 | `/morning` | 6分鐘日記早上（I am grateful for、What would make today great、Daily affirmation） |
 | `/evening` | 6分鐘日記晚上（Making someone's day better、How could I have made today better、Wonderful things I experienced today） |
 

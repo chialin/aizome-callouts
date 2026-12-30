@@ -1,6 +1,6 @@
 {
   "name": "aizome-callouts",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "用 / 快速插入提示框、子彈筆記、6分鐘日記與文字樣式",
   "main": "main.js",
   "scripts": {

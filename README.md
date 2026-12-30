@@ -9,7 +9,7 @@ An Obsidian plugin that inserts callouts, bullet journal logs, six-minute journa
 ## Features
 
 - **17 commands in Obsidian's own `/` menu:** 8 callouts, 3 journal blocks and 6 text styles.
-- **Wraps selected text:** from a hotkey or the command palette, a command puts the selection in a callout or a text style.
+- **Wraps selected text:** select text, then run a command to put it in a callout or a text style.
 - **Ready for a daily journal:** a Quick Log and six-minute journal prompts, plus daily note templates in English and Chinese.
 - **Plain Markdown:** your notes stay readable without the plugin.
 - **No settings, no network:** turn it on and it works. It sends nothing to the internet.
@@ -32,7 +32,7 @@ There are three ways to run a command:
 
 | Way | How | Wraps selected text |
 | --- | --- | --- |
-| `/` menu | Turn on **Slash commands** in Settings › Core plugins. Then type `/` and the command name in a note, and choose the "Aizome Callouts" entry. | No, typing `/` replaces the selection |
+| `/` menu | Turn on **Slash commands** in Settings › Core plugins. Then type `/` and the command name in a note, and choose the "Aizome Callouts" entry. | Yes, from version 0.2.0 |
 | Command palette | Open it and search for `aizome` | Yes |
 | Hotkey | Set one for each command in Settings › Hotkeys | Yes |
 
@@ -49,7 +49,7 @@ For `/note`, `/bold`, `/italic`, `/strike` and `/highlight`, the menu can list o
 > 
 ```
 
-To put existing text in a callout, select it and run the command from a hotkey or the command palette.
+To put existing text in a callout, select it and run the command. Obsidian opens the `/` menu only at the start of a line or after a space; anywhere else, use a hotkey or the command palette.
 
 The colors come from your theme. This is how they look in Aizome:
 
@@ -78,7 +78,7 @@ The journal blocks are callouts named `morning` and `evening`. Aizome gives them
 | `/inline-code` | Inline code | `` `text` `` |
 | `/kbd` | Key | `<kbd>text</kbd>` |
 
-With nothing selected, the command inserts a pair of markers and puts the cursor between them. With text selected, a hotkey or the command palette wraps it. To remove the markers, select the text together with its markers and run the same command again. Plain Markdown still works as usual; the plugin inserts the same markers.
+With nothing selected, the command inserts a pair of markers and puts the cursor between them. With text selected, the command wraps it. To remove the markers, select the text together with its markers and run the same command again. Plain Markdown still works as usual; the plugin inserts the same markers.
 
 For code blocks, tables, math and horizontal rules, use Obsidian's built-in `/code`, `/table`, `/math` and `/rule`.
 
@@ -123,7 +123,7 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 ### 特色
 
 - **17 個指令，直接用 Obsidian 內建的 `/` 選單：** 8 種提示框、3 種日記區塊、6 種文字樣式。
-- **可以包住選取的文字：** 用快捷鍵或命令面板下指令，選到的文字會放進提示框或套上文字樣式。
+- **可以包住選取的文字：** 先選字再下指令，選到的文字會放進提示框或套上文字樣式。
 - **適合每天寫日記：** 有 Quick Log 和6分鐘日記的問題，另附中文和英文的每日筆記範本。
 - **都是一般的 Markdown：** 沒有這個外掛，筆記一樣能讀。
 - **不用設定、不連網路：** 開啟就能用，不會傳送任何資料。
@@ -146,7 +146,7 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 
 | 方式 | 做法 | 能包住選取的文字嗎 |
 | --- | --- | --- |
-| `/` 選單 | 先到「設定 › 核心外掛」開啟「斜線指令」（Slash commands），在筆記裡打 `/` 加指令名稱，選「Aizome Callouts」開頭的那一項 | 不行，打 `/` 會取代選取的文字 |
+| `/` 選單 | 先到「設定 › 核心外掛」開啟「斜線指令」（Slash commands），在筆記裡打 `/` 加指令名稱，選「Aizome Callouts」開頭的那一項 | 可以（0.2.0 版起） |
 | 命令面板 | 打開後搜尋 `aizome` | 可以 |
 | 快捷鍵 | 到「設定 › 快捷鍵」幫每個指令設定 | 可以 |
 
@@ -163,7 +163,7 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 > 
 ```
 
-想把寫好的文字放進提示框，先選起來，再用快捷鍵或命令面板下指令。
+想把寫好的文字放進提示框，先選起來再下指令。Obsidian 只在行首或空格後面才會跳出 `/` 選單，其他位置請用快捷鍵或命令面板。
 
 顏色由 theme 決定，在 Aizome 裡是這樣：
 
@@ -192,7 +192,7 @@ Obsidian 外掛：用 / 快速插入提示框、子彈筆記、6分鐘日記和�
 | `/inline-code` | 行內程式碼 | `` `文字` `` |
 | `/kbd` | 按鍵 | `<kbd>文字</kbd>` |
 
-沒選字時，會插入一對符號，游標停在中間。有選字時，用快捷鍵或命令面板下指令會把文字包起來。要拿掉符號，把文字連同符號一起選起來，再下一次同樣的指令。原本的 Markdown 寫法照常有效，外掛插入的就是同樣的符號。
+沒選字時，會插入一對符號，游標停在中間。有選字時，指令會把文字包起來。要拿掉符號，把文字連同符號一起選起來，再下一次同樣的指令。原本的 Markdown 寫法照常有效，外掛插入的就是同樣的符號。
 
 程式碼區塊、表格、數學、分隔線用 Obsidian 內建的 `/code`、`/table`、`/math`、`/rule`。
 

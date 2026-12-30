@@ -8,7 +8,7 @@ export class MockEditor {
   idx(p) { let n = 0; for (let i = 0; i < p.line; i++) n += this.lines[i].length + 1; return n + p.ch; }
   pos(i) { let line = 0; while (i > this.lines[line].length) { i -= this.lines[line].length + 1; line++; } return { line, ch: i }; }
   getLine(n) { return this.lines[n]; }
-  getCursor() { return this.cursor; }
+  getCursor(which) { return (which === "from" && this.selFrom) || (which === "to" && this.selTo) || this.cursor; }
   setCursor(p) { this.cursor = p; }
   somethingSelected() { return !!this.selFrom; }
   getSelection() { const v = this.getValue(); return v.slice(this.idx(this.selFrom), this.idx(this.selTo)); }

@@ -4,3 +4,4 @@ main.js
 .DS_Store
 tests/.bundle.cjs
 tests/.blocks.cjs
+tests/.slash.cjs

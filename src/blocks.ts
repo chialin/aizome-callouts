@@ -39,13 +39,17 @@ export interface SnippetDef {
   id: string;
   name: string;
   lines: string[];
+  /** 插入後游標停在第幾行的結尾（從 0 算），沒寫就是最後一行。 */
+  cursorLine?: number;
 }
 
 export const SNIPPETS: SnippetDef[] = [
   {
     id: "bujo",
     name: "bujo 子彈筆記",
-    lines: ["## Quick Log", "- [ ] "],
+    // 任務、重要、進行中、移到明天、事件、資訊
+    lines: ["## Quick Log", "- [ ] ", "- [!] ", "- [/] ", "- [>] ", "- [o] ", "- [i] "],
+    cursorLine: 1,
   },
   {
     id: "morning",

@@ -51,7 +51,7 @@ export default class AizomeCalloutsPlugin extends Plugin {
         name: def.name,
         editorCallback: (editor) => {
           this.restoreReplaced(editor);
-          insertLines(editor, def.lines);
+          insertLines(editor, def.lines, def.cursorLine);
         },
       });
     }
@@ -89,8 +89,8 @@ export function insertCallout(editor: Editor, def: CalloutDef) {
   insertLines(editor, [header, "> "]);
 }
 
-/** 在游標處插入幾行；游標所在行有字時先換行。游標停在最後一行的結尾。 */
-export function insertLines(editor: Editor, lines: string[]) {
+/** 在游標處插入幾行；游標所在行有字時先換行。游標停在 cursorLine 那一行的結尾。 */
+export function insertLines(editor: Editor, lines: string[], cursorLine = lines.length - 1) {
   const cursor = editor.getCursor();
   const current = editor.getLine(cursor.line);
   const needsBreak = current.trim().length > 0;
@@ -98,8 +98,8 @@ export function insertLines(editor: Editor, lines: string[]) {
   const from = needsBreak ? { line: cursor.line, ch: current.length } : { line: cursor.line, ch: 0 };
   const to = needsBreak ? from : { line: cursor.line, ch: current.length };
   editor.replaceRange(text, from, to);
-  const lastLine = from.line + (needsBreak ? 1 : 0) + lines.length - 1;
-  editor.setCursor({ line: lastLine, ch: lines[lines.length - 1].length });
+  const line = from.line + (needsBreak ? 1 : 0) + cursorLine;
+  editor.setCursor({ line, ch: lines[cursorLine].length });
 }
 
 /** 文字樣式：選字就包起來或拿掉；沒選字就插入一對符號，游標停在中間。 */

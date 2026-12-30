@@ -37,6 +37,27 @@ assert.equal(e.getValue(), "hello");
 e = new MockEditor("", { line: 0, ch: 0 });
 m.insertLines(e, ["## Quick Log", "- [ ] "]);
 assert.equal(e.getValue(), "## Quick Log\n- [ ] "); assert.deepEqual(e.cursor, { line: 1, ch: 6 });
+// 7 只選一行的一部分：提示框自成一段
+e = new MockEditor("a b c", { line: 0, ch: 3 }, { line: 0, ch: 2 }, { line: 0, ch: 3 });
+m.insertCallout(e, { type: "note" });
+assert.equal(e.getValue(), "a \n> [!note]\n> b\n\n c");
+// 8 選好字打「/」：記住被蓋掉的文字
+const out3 = path.resolve("tests/.slash.cjs");
+await build({ stdin: { contents: 'export * from "./src/slash-selection"; export { EditorState } from "@codemirror/state";', resolveDir: "." }, bundle: true, format: "cjs", platform: "node", outfile: out3, logLevel: "silent" });
+const { EditorState, trackReplacedSelection: track } = createRequire(import.meta.url)(out3);
+const run = (specs) => {
+  let state = EditorState.create({ doc: "hello world", selection: { anchor: 6, head: 11 } }), r = null;
+  for (const s of specs) { const tr = state.update(s); r = track(r, tr); state = tr.state; }
+  return r;
+};
+const type = (from, to, insert) => ({ changes: { from, to, insert }, selection: { anchor: from + insert.length }, userEvent: "input.type" });
+const slash = type(6, 11, "/"), kept = { text: "world", from: 6 };
+assert.deepEqual(run([slash]), kept);
+assert.deepEqual(run([slash, type(7, 7, "t"), { changes: { from: 6, to: 8 } }]), kept);
+assert.equal(run([type(6, 11, "x")]), null); // 打別的字
+assert.equal(run([slash, { changes: { from: 6, to: 7 }, userEvent: "delete.backward" }]), null); // 自己刪掉
+assert.equal(run([slash, { selection: { anchor: 0 } }]), null); // 游標離開
+assert.equal(run([slash, type(7, 7, "\n")]), null); // 換行
 // 指令 id 不重複
 const ids = [...CALLOUTS, ...INLINES, ...SNIPPETS].map(d => d.id);
 assert.equal(new Set(ids).size, ids.length);
